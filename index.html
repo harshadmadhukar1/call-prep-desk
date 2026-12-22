@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Call prep desk</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1.26/dist/aiconnect-elements.js" defer></script>
+    <style>
+      body { margin: 0; background: var(--aic-ground); color: var(--aic-ink); font-family: system-ui, sans-serif; }
+      main { max-width: 760px; margin: 0 auto; padding: 32px 20px 80px; display: grid; gap: 16px; }
+      h1, p { margin: 0; }
+      p { color: var(--aic-muted); line-height: 1.5; }
+      aiconnect-chat { --aic-inline-height: 640px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Call prep desk</h1>
+      <p>Ask who needs a follow-up, or what to cover on your next call. The accounts here are made up.</p>
+      <aiconnect-chat variant="inline" mcp="/api/mcp" heading="Before your call" free-answers="false" credit
+        system="You help a sales rep prepare for calls. Always read the account tools first. Use only facts from the notes; if something is not there, say so and suggest the question to ask. For a call brief give: where the deal stands, the main risk, three questions to ask, and the next step. Keep it short."
+        suggestions='["Who is overdue for a follow-up?", "Prep me for the Harbor Freightways call", "What do we not know about Northwind?"]'
+        tool-labels='{"list_accounts": "Reading the account list", "get_account": "Reading account notes", "overdue_follow_ups": "Checking due dates"}'></aiconnect-chat>
+    </main>
+  </body>
+</html>
